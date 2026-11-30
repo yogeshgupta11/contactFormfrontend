@@ -1,0 +1,21 @@
+{
+  "name": "contactformfronted",
+  "version": "1.0.0",
+  "description": "",
+  "main": "sript.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yogeshgupta11/contactFormFronted.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/yogeshgupta11/contactFormFronted/issues"
+  },
+  "homepage": "https://github.com/yogeshgupta11/contactFormFronted#readme"
+}
