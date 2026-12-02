@@ -1,3 +1,4 @@
+
 * {
   margin: 0px;
   padding: 0px;
@@ -22,68 +23,85 @@
 .BTN {
   border: none;
   color: white;
-  padding: 10px 10px;
+  padding: 10px 20px;
   text-align: center;
   font-size: 15px;
   cursor: pointer;
   border-radius: 5px;
 }
+
 .SEARCHBOX {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
 }
+
 .HEADINPUT {
   padding: 10px 35px 10px 12px;
   border-radius: 7px;
-  border: none;
+  border: 1px solid #d1d5db;
 }
+
 .TABLE {
-  border: 1px solid black;
+  border: 1px solid #d1d5db;
   border-collapse: collapse;
   width: 100%;
+  margin-top: 20px;
 }
+
 th,
 td {
-  border: 1px solid black;
-  padding: 10px;
+  border: 1px solid #d1d5db;
+  padding: 12px;
+}
+
+th {
+  background-color: #e8eaf6;
+  color: #283593;
 }
 
 .POPUP {
   width: 400px;
-  height: 500px;
-  border: 1px solid #b6b9dd;
-  border-radius: 20px;
-  background-color: #d7dafd;
+  height: 580px;
+  border: 1px solid #c5cae9;
+  border-radius: 15px;
+  background-color: #ffffff;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   display: none;
-  padding: 15px 60px 15px 60px;
+  padding: 20px 40px;
 }
 
 .POPUP form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .INPUT {
-  padding: 5px;
-  border-radius: 5px;
-  border: 1px solid black;
+  width: 300px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #c5cae9;
   display: block;
+  outline: none;
+}
+
+.INPUT:focus {
+  border: 1px solid #525ec7;
 }
 
 .BUTTONS {
   display: flex;
   justify-content: start;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 10px;
 }
 
 .ERROR {
   color: red;
-  font-size:10px;
+  font-size: 10px;
 }
