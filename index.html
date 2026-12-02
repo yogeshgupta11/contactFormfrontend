@@ -1,11 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient INFO</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+  </head>   
+  <body>
+    <div id="popup" class="POPUP">
+      <form>
+        <div>
+          <h1>Contact Form</h1>
+        </div>
+        <div>
+          <lable for="USERNAME">Name</lable>
+          <input
+            class="INPUT"
+            type="text"
+            placeholder="Enter name"
+            id="USERNAME"
+            maxlength="30"
+            required
+          />
+          <p id="NAMEERROR" class="ERROR"></p>
+        </div>
+        <div>
+          <label for="PHONENUMBER">PHONENUMBER</label>
+          <input
+            class="INPUT"
+            type="tel"
+            placeholder="Enter number"
+            id="PHONENUMBER"
+            maxlength="10"
+            required
+          />
+           <p id="PHONENUMBERERROR" class="ERROR"></p>
+        </div>
+        <div>
+          <label for="EMAIL">EMAIL</label>
+          <input
+            class="INPUT"
+            type="email"
+            placeholder="Enter Email"
+            id="EMAIL"
+            maxlength="100"
+            required
+          />
+           <p id="EMAILERROR" class="ERROR"></p>
+        </div>
+        <div>
+          <label for="AGE">AGE</label>
+          <input
+            class="INPUT"
+            type="number"
+            placeholder="Enter age"
+            id="AGE"
+            required
+          />
+           <p id="AGEERROR" class="ERROR"></p>
+        </div>
+        <div>
+          <label for="GENDER">GENDER</label>
+          <input
+            class="INPUT"
+            type="text"
+            placeholder="Enter gender"
+            id="GENDER"
+            maxlength="15"
+            required
+          />
+           <p id="GENDERERROR" class="ERROR"></p>
+        </div>
+        <div class="BUTTONS">
+          <button id="SUBMITBTN" type="submit" class="BTN btn-solid theme-success">Submit</button>
+          <button id="CANCLEBTN" type="reset" class="BTN btn-solid theme-danger">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <header>
+      <nav class="NAV">
+        <div class="d-flex align-items-center gap-10">
+          <div>
+            <i class="ICON bi bi-people-fill"></i>
+          </div>
+          <div>
+            <h1 class="HEADING">Contact Management</h1>
+          </div>
+        </div>
+        <div class="SEARCHBOX">
+          <div>
+            <i class="bi bi-search"></i>
+            <input
+              class="HEADINPUT"
+              type="text"
+              placeholder="Search by name or email."
+            />
+          </div>
+          <div>
+            <button id="ADDBTN" class="BTN btn-solid theme-accent">
+              <i class="bi bi-plus"></i> Add Contact
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <table class="TABLE">
+        <thead>
+          <tr>
+            <th>PATIENT ID</th>
+            <th>NAME</th>
+            <th>PHONE NUMBER</th>
+            <th>EMAIL</th>
+            <th>AGE</th>
+            <th>GENDER</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </main>
+
+    <footer></footer>
+
+    <script src="script.js"></script>
+    <script src="validation.js"></script>
+  </body>
 </html>
