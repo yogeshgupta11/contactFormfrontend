@@ -1,19 +1,25 @@
-
 * {
   margin: 0px;
   padding: 0px;
   box-sizing: border-box;
 }
 
+body {
+  background-color: #f1f3f9;
+  color: #252b42;
+  font-family: Arial, sans-serif;
+}
+
 .NAV {
   width: 100%;
   height: 70px;
-  background-color: #525ec7;
+  background: linear-gradient(110deg, #302b63, #5146a5);
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 25px 30px;
   color: white;
+  box-shadow: 0px 4px 15px rgba(48, 43, 99, 0.18);
 }
 
 .ICON {
@@ -38,41 +44,67 @@
 }
 
 .HEADINPUT {
-  padding: 10px 35px 10px 12px;
-  border-radius: 7px;
-  border: 1px solid #d1d5db;
+  padding: 11px 35px 11px 14px;
+  border-radius: 9px;
+  border: 1px solid #dfe2ef;
+  background-color: #ffffff;
+  color: #252b42;
+  outline: none;
+  transition: 0.3s;
+  box-shadow: 0px 2px 6px rgba(40, 40, 80, 0.04);
+}
+
+.HEADINPUT:focus {
+  border: 1px solid #6558d3;
+  box-shadow: 0px 0px 0px 3px rgba(101, 88, 211, 0.12);
 }
 
 .TABLE {
-  border: 1px solid #d1d5db;
-  border-collapse: collapse;
   width: 100%;
   margin-top: 20px;
+  border-collapse: collapse;
+  border: 1px solid #c8c9dc;
+  background-color: #ffffff;
+  box-shadow: 0px 5px 20px rgba(40, 40, 80, 0.06);
 }
 
 th,
 td {
-  border: 1px solid #d1d5db;
-  padding: 12px;
+  border: 1px solid #c8c9dc;
+  padding: 15px;
+  text-align: left;
 }
 
 th {
-  background-color: #e8eaf6;
-  color: #283593;
+  background-color: #e7e4fa;
+  color: #453b91;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+td {
+  background-color: #ffffff;
+  color: #42465a;
+  font-size: 14px;
+}
+
+.TABLE tr:hover td {
+  background-color: #f3f1ff;
 }
 
 .POPUP {
   width: 400px;
   height: 580px;
-  border: 1px solid #c5cae9;
-  border-radius: 15px;
+  border: 1px solid #e5e2f5;
+  border-radius: 18px;
   background-color: #ffffff;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   display: none;
-  padding: 20px 40px;
+  padding: 25px 40px;
+  box-shadow: 0px 15px 45px rgba(37, 32, 91, 0.18);
 }
 
 .POPUP form {
@@ -83,15 +115,25 @@ th {
 
 .INPUT {
   width: 300px;
-  padding: 10px;
-  border-radius: 6px;
-  border: 1px solid #c5cae9;
+  padding: 11px 13px;
+  border-radius: 8px;
+  border: 1px solid #dfe1ee;
   display: block;
   outline: none;
+  background-color: #fafaff;
+  color: #252b42;
+  font-size: 14px;
+  transition: 0.3s;
 }
 
 .INPUT:focus {
-  border: 1px solid #525ec7;
+  border: 1px solid #6558d3;
+  background-color: #ffffff;
+  box-shadow: 0px 0px 0px 3px rgba(101, 88, 211, 0.1);
+}
+
+.INPUT::placeholder {
+  color: #a0a3b5;
 }
 
 .BUTTONS {
@@ -102,6 +144,6 @@ th {
 }
 
 .ERROR {
-  color: red;
+  color: #dc3545;
   font-size: 10px;
 }
