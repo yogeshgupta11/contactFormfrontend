@@ -20,7 +20,7 @@ username.addEventListener("input", () => {
 function validatephonenumber() {
   if (number.value === "") {
     document.getElementById("PHONENUMBERERROR").innerText = "";
-    return true;
+    return false;
   } else if (!/^[0-9]+$/.test(number.value)) {
     document.getElementById("PHONENUMBERERROR").innerText = "Use Only Numbers";
     return false;
@@ -40,7 +40,7 @@ number.addEventListener("input", () => {
 function validateEmail() {
   if (email.value === "") {
     document.getElementById("EMAILERROR").innerText = "";
-    return true;
+    return false;
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
     document.getElementById("EMAILERROR").innerText = "Enter valid Email";
     return false;
@@ -56,7 +56,7 @@ email.addEventListener("input", () => {
 function validateAge() {
   if (age.value === "") {
     document.getElementById("AGEERROR").innerText = "";
-    return true;
+    return false;
   } else if (age.value < 1) {
     document.getElementById("AGEERROR").innerText = "Enter Valid Age ";
     return false;
@@ -72,7 +72,7 @@ age.addEventListener("input", () => {
 function validateGender() {
   if (gender.value === "") {
     document.getElementById("GENDERERROR").innerText = "";
-    return true;
+    return false;
   } else if (/[^a-zA-Z ]/.test(gender.value)) {
     document.getElementById("GENDERERROR").innerText = "Use Only Letters";
     return false;
