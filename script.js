@@ -20,13 +20,13 @@ window.addEventListener("DOMContentLoaded", async () => {
    <td>${item.age}</td>
    <td>${item.gender}</td>
    <td>
-      <button class =" btn-solid theme-primary DATABTN" >Edit</button>
-      <button class =" btn-solid theme-danger DATABTN">Delete</button>
+      <button class =" btn-solid theme-primary DATABTN Edit" >Edit</button>
+      <button class =" btn-solid theme-danger DATABTN  Delete">Delete</button>
    </td>
     `;
     datalist.appendChild(row);
-    let editbtn = row.querySelector(".DATABTN");
-    let deletebtn = row.querySelector(".DATABTN");
+    let editbtn = row.querySelector(".Edit");
+    let deletebtn = row.querySelector(".Delete");
 
     editbtn.addEventListener("click", () => {
       editIndex = index;
@@ -42,16 +42,48 @@ window.addEventListener("DOMContentLoaded", async () => {
     deletebtn.addEventListener("click", () => {});
   });
 
-  submit.addEventListener("click", () => {
-    validateusername();
-    validatephonenumber();
-    validateEmail();
-    validateAge();
-    validateGender();
-    console.log("submited");
+  submit.addEventListener("click", async (event) => {
+    event.preventDefault();
+    let nameValid = validateusername();
+    let numberValid = validatephonenumber();
+    let emailValid = validateEmail();
+    let ageValid = validateAge();
+    let genderValid = validateGender();
+
+    if (
+      !nameValid ||
+      !numberValid ||
+      !emailValid ||
+      !ageValid ||
+      !genderValid
+    ) {
+      return;
+    }
+    let response = await fetch("http://localhost:5000/insert", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        Name: USERNAME.value,
+        phoneNumber: PHONENUMBER.value,
+        email: EMAIL.value,
+        age: AGE.value,
+        gender: GENDER.value,
+      }),
+    });
+    let result = await response.json();
+    console.log(result);
+
+    if (response.ok) {
+      popup.style.display = "none";
+      window.location.reload();
+    }
   });
 
   addbtn.addEventListener("click", () => {
+    editIndex = null;
     popup.style.display = "block";
   });
   cancle.addEventListener("click", () => {
