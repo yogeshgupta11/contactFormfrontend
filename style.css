@@ -35,6 +35,15 @@ body {
   cursor: pointer;
   border-radius: 5px;
 }
+.DATABTN {
+  border: none;
+  color: white;
+  padding: 5px 15px;
+  text-align: center;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 5px;
+}
 
 .SEARCHBOX {
   display: flex;
