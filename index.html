@@ -21,7 +21,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
     />
-  </head>   
+  </head>
   <body>
     <div id="popup" class="POPUP">
       <form>
@@ -50,7 +50,7 @@
             maxlength="10"
             required
           />
-           <p id="PHONENUMBERERROR" class="ERROR"></p>
+          <p id="PHONENUMBERERROR" class="ERROR"></p>
         </div>
         <div>
           <label for="EMAIL">EMAIL</label>
@@ -62,7 +62,7 @@
             maxlength="100"
             required
           />
-           <p id="EMAILERROR" class="ERROR"></p>
+          <p id="EMAILERROR" class="ERROR"></p>
         </div>
         <div>
           <label for="AGE">AGE</label>
@@ -73,7 +73,7 @@
             id="AGE"
             required
           />
-           <p id="AGEERROR" class="ERROR"></p>
+          <p id="AGEERROR" class="ERROR"></p>
         </div>
         <div>
           <label for="GENDER">GENDER</label>
@@ -85,11 +85,23 @@
             maxlength="15"
             required
           />
-           <p id="GENDERERROR" class="ERROR"></p>
+          <p id="GENDERERROR" class="ERROR"></p>
         </div>
         <div class="BUTTONS">
-          <button id="SUBMITBTN" type="submit" class="BTN btn-solid theme-primary">Submit</button>
-          <button id="CANCLEBTN" type="reset" class="BTN btn-solid theme-primary">Cancel</button>
+          <button
+            id="SUBMITBTN"
+            type="submit"
+            class="BTN btn-solid theme-primary"
+          >
+            Submit
+          </button>
+          <button
+            id="CANCLEBTN"
+            type="reset"
+            class="BTN btn-solid theme-primary"
+          >
+            Cancel
+          </button>
         </div>
       </form>
     </div>
@@ -135,7 +147,7 @@
             <th>ACTIONS</th>
           </tr>
         </thead>
-        <tbody></tbody>
+        <tbody id="datlist"></tbody>
       </table>
     </main>
 
