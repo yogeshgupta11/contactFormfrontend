@@ -39,7 +39,19 @@ window.addEventListener("DOMContentLoaded", async () => {
       GENDER.value = item.gender;
     });
 
-    deletebtn.addEventListener("click", () => {});
+    deletebtn.addEventListener("click", async () => {
+      let response = await fetch(`http://localhost:5000/Delete/${index}`, {
+        method: "DELETE",
+      });
+
+      let result = await response.json();
+
+      console.log(result);
+
+      if (response.ok) {
+        window.location.reload();
+      }
+    });
   });
 
   submit.addEventListener("click", async (event) => {
@@ -62,7 +74,6 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
 
     if (editIndex !== null) {
-    
       response = await fetch(`http://localhost:5000/Update/${editIndex}`, {
         method: "PUT",
 
@@ -79,7 +90,6 @@ window.addEventListener("DOMContentLoaded", async () => {
         }),
       });
     } else {
-      
       response = await fetch("http://localhost:5000/insert", {
         method: "POST",
 
