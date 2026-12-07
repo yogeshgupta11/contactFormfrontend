@@ -28,7 +28,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     let editbtn = row.querySelector(".Edit");
     let deletebtn = row.querySelector(".Delete");
 
-    editbtn.addEventListener("click", () => {
+    editbtn.addEventListener("click", async () => {
       editIndex = index;
       popup.style.display = "block";
 
@@ -44,6 +44,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   submit.addEventListener("click", async (event) => {
     event.preventDefault();
+
     let nameValid = validateusername();
     let numberValid = validatephonenumber();
     let emailValid = validateEmail();
@@ -59,24 +60,48 @@ window.addEventListener("DOMContentLoaded", async () => {
     ) {
       return;
     }
-    let response = await fetch("http://localhost:5000/insert", {
-      method: "POST",
 
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        Name: USERNAME.value,
-        phoneNumber: PHONENUMBER.value,
-        email: EMAIL.value,
-        age: AGE.value,
-        gender: GENDER.value,
-      }),
-    });
+    if (editIndex !== null) {
+    
+      response = await fetch(`http://localhost:5000/Update/${editIndex}`, {
+        method: "PUT",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify({
+          Name: USERNAME.value,
+          phoneNumber: PHONENUMBER.value,
+          email: EMAIL.value,
+          age: AGE.value,
+          gender: GENDER.value,
+        }),
+      });
+    } else {
+      
+      response = await fetch("http://localhost:5000/insert", {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify({
+          Name: USERNAME.value,
+          phoneNumber: PHONENUMBER.value,
+          email: EMAIL.value,
+          age: AGE.value,
+          gender: GENDER.value,
+        }),
+      });
+    }
+
     let result = await response.json();
     console.log(result);
 
     if (response.ok) {
+      editIndex = null;
       popup.style.display = "none";
       window.location.reload();
     }
