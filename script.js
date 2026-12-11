@@ -5,6 +5,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   let addbtn = document.getElementById("ADDBTN");
   let submit = document.getElementById("SUBMITBTN");
   let cancle = document.getElementById("CANCLEBTN");
+  let canclepop = document.getElementById("Cancel");
 
   let response = await fetch("http://localhost:5000/RENDER");
   let dataObject = await response.json();
@@ -22,11 +23,13 @@ window.addEventListener("DOMContentLoaded", async () => {
    <td>
       <button class =" btn-solid theme-primary DATABTN Edit" >Edit</button>
       <button class =" btn-solid theme-danger DATABTN  Delete">Delete</button>
+      <button class =" btn-solid theme-success DATABTN  View">View</button>
    </td>
     `;
     datalist.appendChild(row);
     let editbtn = row.querySelector(".Edit");
     let deletebtn = row.querySelector(".Delete");
+    let viewbtn = row.querySelector(".View");
 
     editbtn.addEventListener("click", async () => {
       editIndex = index;
@@ -122,6 +125,9 @@ window.addEventListener("DOMContentLoaded", async () => {
     popup.style.display = "block";
   });
   cancle.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+  canclepop.addEventListener("click", () => {
     popup.style.display = "none";
   });
 });
