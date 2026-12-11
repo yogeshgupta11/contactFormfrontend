@@ -156,3 +156,66 @@ td {
   color: #dc3545;
   font-size: 10px;
 }
+
+/* we are writing the css for view index.html */
+.CARD {
+  width: 500px;
+  min-height: 300px;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.CARDHEADING {
+  padding: 14px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 1px solid #1d4ed8;
+}
+
+.CARDDATA {
+  padding: 20px;
+  color: #334155;
+  background-color: #ffffff;
+}
+
+.CARDDATA p {
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  background-color: #eff6ff;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.CARDDATA p span {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.CARDBTN {
+  display: block;
+  margin: 18px auto 5px;
+  padding: 9px 20px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.CARDBTN:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
