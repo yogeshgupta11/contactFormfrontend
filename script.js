@@ -55,6 +55,10 @@ window.addEventListener("DOMContentLoaded", async () => {
         window.location.reload();
       }
     });
+
+    viewbtn.addEventListener("click", () => {
+      window.location.href = "view_index.html";
+    });
   });
 
   submit.addEventListener("click", async (event) => {
