@@ -7,13 +7,17 @@ window.addEventListener("DOMContentLoaded", async () => {
   let cancle = document.getElementById("CANCLEBTN");
   let canclepop = document.getElementById("Cancel");
 
-  let response = await fetch("http://localhost:5000/RENDER");
-  let dataObject = await response.json();
-  let datalist = document.getElementById("datlist");
+  async function Renderalldata() {
+    let response = await fetch("http://localhost:5000/RENDER");
+    let dataObject = await response.json();
 
-  dataObject.forEach((item, index) => {
-    let row = document.createElement("tr");
-    row.innerHTML = `
+    let datalist = document.getElementById("datlist");
+
+    datalist.innerHTML = "";
+
+    dataObject.forEach((item) => {
+      let row = document.createElement("tr");
+      row.innerHTML = `
    <td>${item.patientid}</td>
    <td>${item.Name}</td>
    <td>${item.phoneNumber}</td>
@@ -26,40 +30,54 @@ window.addEventListener("DOMContentLoaded", async () => {
       <button class =" btn-solid theme-success DATABTN  View">View</button>
    </td>
     `;
-    datalist.appendChild(row);
-    let editbtn = row.querySelector(".Edit");
-    let deletebtn = row.querySelector(".Delete");
-    let viewbtn = row.querySelector(".View");
+      datalist.appendChild(row);
 
-    editbtn.addEventListener("click", async () => {
-      editIndex = index;
-      popup.style.display = "block";
+      let editbtn = row.querySelector(".Edit");
+      let deletebtn = row.querySelector(".Delete");
+      let viewbtn = row.querySelector(".View");
 
-      USERNAME.value = item.Name;
-      PHONENUMBER.value = item.phoneNumber;
-      EMAIL.value = item.email;
-      AGE.value = item.age;
-      GENDER.value = item.gender;
-    });
+      editbtn.addEventListener("click", async () => {
+        editIndex = item.patientid;
+        let response = await fetch(
+          `http://localhost:5000/PATIENT/${item.patientid}`,
+          {
+            method: "GET",
+          },
+        );
+        let patientdata = await response.json();
+        let selectPatient = patientdata[0];
+        popup.style.display = "block";
 
-    deletebtn.addEventListener("click", async () => {
-      let response = await fetch(`http://localhost:5000/Delete/${index}`, {
-        method: "DELETE",
+        USERNAME.value = selectPatient.Name;
+        PHONENUMBER.value = selectPatient.phoneNumber;
+        EMAIL.value = selectPatient.email;
+        AGE.value = selectPatient.age;
+        GENDER.value = selectPatient.gender;
       });
 
-      let result = await response.json();
+      deletebtn.addEventListener("click", async () => {
+        let response = await fetch(
+          `http://localhost:5000/Delete/${item.patientid}`,
+          {
+            method: "DELETE",
+          },
+        );
 
-      console.log(result);
+        let result = await response.json();
 
-      if (response.ok) {
-        window.location.reload();
-      }
+        console.log(result);
+
+        if (response.ok) {
+          await Renderalldata();
+        }
+      });
+
+      viewbtn.addEventListener("click", () => {
+        window.location.href = "view_index.html";
+      });
     });
-
-    viewbtn.addEventListener("click", () => {
-      window.location.href = "view_index.html";
-    });
-  });
+  }
+  await Renderalldata();
 
   submit.addEventListener("click", async (event) => {
     event.preventDefault();
@@ -71,6 +89,9 @@ window.addEventListener("DOMContentLoaded", async () => {
     let genderValid = validateGender();
 
     if (
+      // true means its valid,
+      // false means its not valid,
+      // and if something is notvalid so the if condtion become truee
       !nameValid ||
       !numberValid ||
       !emailValid ||
@@ -119,8 +140,16 @@ window.addEventListener("DOMContentLoaded", async () => {
 
     if (response.ok) {
       editIndex = null;
+
+      USERNAME.value = "";
+      PHONENUMBER.value = "";
+      EMAIL.value = "";
+      AGE.value = "";
+      GENDER.value = "";
+
       popup.style.display = "none";
-      window.location.reload();
+
+      await Renderalldata();
     }
   });
 
