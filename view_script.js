@@ -1,4 +1,9 @@
 window.addEventListener("DOMContentLoaded", async () => {
+  let addbtn = document.getElementById("addaddress");
+  let popup = document.getElementById("ADDRESSPOPUP");
+  let CancelPopup = document.getElementById("Cancel");
+  let Cancelbtn = document.getElementById("Cancelbtn");
+  let Submitbtn = document.getElementById("Submitbtn");
   async function getdatabyID() {
     let patientID = document.getElementById("patientid");
     let name = document.getElementById("Name");
@@ -26,4 +31,21 @@ window.addEventListener("DOMContentLoaded", async () => {
     gender.innerText = selectPatient.gender;
   }
   await getdatabyID();
+
+  addbtn.addEventListener("click", () => {
+    popup.style.display = "block";
+  });
+
+  CancelPopup.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+
+  Cancelbtn.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+
+  Submitbtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    console.log("address form submitted");
+  });
 });
