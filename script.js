@@ -6,6 +6,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   let submit = document.getElementById("SUBMITBTN");
   let cancle = document.getElementById("CANCLEBTN");
   let canclepop = document.getElementById("Cancel");
+  
 
   async function Renderalldata() {
     let response = await fetch("http://localhost:5000/RENDER");
@@ -18,17 +19,17 @@ window.addEventListener("DOMContentLoaded", async () => {
     dataObject.forEach((item) => {
       let row = document.createElement("tr");
       row.innerHTML = `
-   <td>${item.patientid}</td>
-   <td>${item.Name}</td>
-   <td>${item.phoneNumber}</td>
-   <td>${item.email}</td>
-   <td>${item.age}</td>
-   <td>${item.gender}</td>
-   <td>
+      <td>${item.patientid}</td>
+      <td>${item.Name}</td>
+      <td>${item.phoneNumber}</td>
+      <td>${item.email}</td>
+      <td>${item.age}</td>
+      <td>${item.gender}</td>
+      <td>
       <button class =" btn-solid theme-primary DATABTN Edit" >Edit</button>
       <button class =" btn-solid theme-danger DATABTN  Delete">Delete</button>
       <button class =" btn-solid theme-success DATABTN  View">View</button>
-   </td>
+      </td>
     `;
       datalist.appendChild(row);
 
@@ -37,6 +38,10 @@ window.addEventListener("DOMContentLoaded", async () => {
       let viewbtn = row.querySelector(".View");
 
       editbtn.addEventListener("click", async () => {
+        await getpatientbyid();
+      });
+
+      async function getpatientbyid() {
         editIndex = item.patientid;
         let response = await fetch(
           `http://localhost:5000/PATIENT/${item.patientid}`,
@@ -53,7 +58,7 @@ window.addEventListener("DOMContentLoaded", async () => {
         EMAIL.value = selectPatient.email;
         AGE.value = selectPatient.age;
         GENDER.value = selectPatient.gender;
-      });
+      }
 
       deletebtn.addEventListener("click", async () => {
         let response = await fetch(
@@ -73,7 +78,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       });
 
       viewbtn.addEventListener("click", () => {
-        window.location.href = "view_index.html";
+        window.location.href = `view_index.html?id=${item.patientid}`;
       });
     });
   }
