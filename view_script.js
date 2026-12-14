@@ -46,6 +46,15 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   Submitbtn.addEventListener("click", (event) => {
     event.preventDefault();
-    console.log("address form submitted");
+
+    let AddressValid = validateAddress();
+    let CityValid = validateCity();
+    let StateValid = validateState();
+
+    if (!AddressValid || !CityValid || !StateValid) {
+      return;
+    }
+    console.log("the valid ifo submited ");
+    popup.style.display = "none"; 
   });
 });
