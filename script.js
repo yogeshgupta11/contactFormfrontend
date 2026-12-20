@@ -6,7 +6,8 @@ window.addEventListener("DOMContentLoaded", async () => {
   let submit = document.getElementById("SUBMITBTN");
   let cancle = document.getElementById("CANCLEBTN");
   let canclepop = document.getElementById("Cancel");
-  
+
+  //  fetchapi
 
   async function Renderalldata() {
     let response = await fetch("http://localhost:5000/RENDER");
@@ -73,6 +74,7 @@ window.addEventListener("DOMContentLoaded", async () => {
         console.log(result);
 
         if (response.ok) {
+          showToast("Contact deleted successfully!");
           await Renderalldata();
         }
       });
@@ -83,6 +85,18 @@ window.addEventListener("DOMContentLoaded", async () => {
     });
   }
   await Renderalldata();
+
+  // Toast
+
+  async function showToast(message) {
+    let toastelement = document.getElementById("TOAST");
+
+    document.getElementById("TOASTMESSAGE").innerText = message;
+    let toast = bootstrap.Toast.getOrCreateInstance(toastelement, {
+      delay: 2000,
+    });
+    toast.show();
+  }
 
   submit.addEventListener("click", async (event) => {
     event.preventDefault();
@@ -144,6 +158,12 @@ window.addEventListener("DOMContentLoaded", async () => {
     console.log(result);
 
     if (response.ok) {
+      if (editIndex === null) {
+        showToast("New contact added successfully!");
+      } else {
+        showToast("Contact updated successfully!");
+      }
+
       editIndex = null;
 
       USERNAME.value = "";

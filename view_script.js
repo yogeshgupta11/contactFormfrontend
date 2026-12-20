@@ -122,6 +122,7 @@ window.addEventListener("DOMContentLoaded", async () => {
             console.log(result);
 
             if (response.ok) {
+              showToast("address deleted successfully!")
               await getAddressByID();
             }
           } catch (error) {
@@ -154,6 +155,17 @@ window.addEventListener("DOMContentLoaded", async () => {
   Cancelbtn.addEventListener("click", () => {
     popup.style.display = "none";
   });
+
+  async function showToast(message) {
+    let toastelement = document.getElementById("TOAST");
+
+    document.getElementById("TOASTMESSAGE").innerText = message;
+
+    let toast = bootstrap.Toast.getOrCreateInstance(toastelement, {
+      delay: 2000,
+    });
+    toast.show();
+  }
 
   Submitbtn.addEventListener("click", async (event) => {
     event.preventDefault();
@@ -216,6 +228,11 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
 
     if (response.ok) {
+      if (editIndex === null) {
+        showToast("New address added successfully!");
+      } else {
+        showToast("address updated successfully!");
+      }
       editIndex = null;
 
       ADDRESS.value = "";
