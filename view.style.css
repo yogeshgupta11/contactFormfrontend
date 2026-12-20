@@ -138,7 +138,6 @@ body {
 }
 
 /* writing css for TABLE */
-
 .TABLE {
   width: 100%;
   margin-top: 20px;
@@ -148,10 +147,9 @@ body {
   box-shadow: 0px 5px 20px rgba(40, 40, 80, 0.06);
 }
 
-th,
 td {
   border: 1px solid #c8c9dc;
-  padding: 15px;
+  padding: 8px;
   text-align: left;
 }
 
@@ -160,6 +158,8 @@ th {
   color: #453b91;
   font-size: 14px;
   font-weight: 600;
+  border: 1px solid #c8c9dc;
+  padding: 15px;
 }
 
 td {
