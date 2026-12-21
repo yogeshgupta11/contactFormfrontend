@@ -1,5 +1,11 @@
 let editIndex = null;
 
+let OriginalName;
+let OriginalPhone;
+let OriginalEmail;
+let OriginalAge;
+let OriginalGender;
+
 window.addEventListener("DOMContentLoaded", async () => {
   let popup = document.getElementById("popup");
   let addbtn = document.getElementById("ADDBTN");
@@ -59,6 +65,12 @@ window.addEventListener("DOMContentLoaded", async () => {
         EMAIL.value = selectPatient.email;
         AGE.value = selectPatient.age;
         GENDER.value = selectPatient.gender;
+
+        OriginalName = selectPatient.Name;
+        OriginalPhone = selectPatient.phoneNumber;
+        OriginalEmail = selectPatient.email;
+        OriginalAge = selectPatient.age;
+        OriginalGender = selectPatient.gender;
       }
 
       deletebtn.addEventListener("click", async () => {
@@ -117,6 +129,17 @@ window.addEventListener("DOMContentLoaded", async () => {
       !ageValid ||
       !genderValid
     ) {
+      return;
+    }
+
+    if (
+      USERNAME.value === OriginalName &&
+      EMAIL.value === OriginalEmail &&
+      PHONENUMBER.value === OriginalPhone &&
+      AGE.value == OriginalAge &&
+      GENDER.value === OriginalGender
+    ) {
+      showToast("No changes were made!");
       return;
     }
 

@@ -1,4 +1,9 @@
 let editIndex = null;
+
+let OriginalAddress;
+let OriginalCity;
+let OriginalState;
+
 window.addEventListener("DOMContentLoaded", async () => {
   let addbtn = document.getElementById("addaddress");
   let popup = document.getElementById("ADDRESSPOPUP");
@@ -96,6 +101,10 @@ window.addEventListener("DOMContentLoaded", async () => {
               CITY.value = addressData.City;
               STATE.value = addressData.State;
 
+              OriginalAddress = addressData.Address;
+              OriginalCity = addressData.City;
+              OriginalState = addressData.State;
+
               popup.style.display = "block";
             } else {
               console.log(addressData.message);
@@ -122,7 +131,7 @@ window.addEventListener("DOMContentLoaded", async () => {
             console.log(result);
 
             if (response.ok) {
-              showToast("address deleted successfully!")
+              showToast("address deleted successfully!");
               await getAddressByID();
             }
           } catch (error) {
@@ -177,6 +186,15 @@ window.addEventListener("DOMContentLoaded", async () => {
     let response;
 
     if (!AddressValid || !CityValid || !StateValid) {
+      return;
+    }
+
+    if (
+      ADDRESS.value === OriginalAddress &&
+      CITY.value === OriginalCity &&
+      STATE.value === OriginalState
+    ) {
+      showToast("No changes were made!");
       return;
     }
 
