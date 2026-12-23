@@ -83,7 +83,6 @@ body {
   box-shadow: 0px 5px 20px rgba(40, 40, 80, 0.06);
 }
 
-
 td {
   border: 1px solid #c8c9dc;
   padding: 8px;
@@ -203,4 +202,86 @@ td {
 
 #TOAST .btn-close {
   margin: 0 12px !important;
+}
+
+/* css for delete confrimation popup */
+.dialog {
+  width: 420px;
+  max-width: 90%;
+  padding: 0;
+  border: 1px solid #e5e2f5;
+  border-radius: 14px;
+  background-color: #ffffff;
+  box-shadow: 0px 15px 45px rgba(37, 32, 91, 0.2);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+.dialog::backdrop {
+  background-color: rgba(37, 32, 91, 0.55);
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #f3f1ff;
+  border-bottom: 1px solid #e5e2f5;
+}
+
+.dialog-title {
+  font-size: 21px;
+  font-weight: 600;
+  color: #453b91;
+  margin: 0;
+}
+
+.dialog-body {
+  padding: 30px 22px;
+}
+
+.dialog-body p {
+  margin: 0;
+  font-size: 15px;
+  color: #42465a;
+  line-height: 1.6;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 17px 20px;
+  background-color: #f8f8fc;
+  border-top: 1px solid #e5e2f5;
+}
+
+.dialog-footer #delete {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dialog-footer #delete:hover {
+  background-color: #bb2d3b;
+}
+
+.dialog-footer #close {
+  background-color: #5146a5;
+  color: white;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dialog-footer #close:hover {
+  background-color: #302b63;
 }
