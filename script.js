@@ -12,19 +12,47 @@ window.addEventListener("DOMContentLoaded", async () => {
   let submit = document.getElementById("SUBMITBTN");
   let cancle = document.getElementById("CANCLEBTN");
   let canclepop = document.getElementById("Cancel");
+  let searchPatient = document.getElementById("SEARCHINPUT");
+  // searchfetch api
 
-  //  fetchapi
+  async function SearchInput() {
+    let search = searchPatient.value;
 
-  async function Renderalldata() {
+    if (search.trim() === "") {
+      FetchAlldata();
+      return;
+    }
+
+    let response = await fetch(
+      `http://localhost:5000/search?search=${encodeURIComponent(search)}`,
+    );
+    let searchedPatients = await response.json();
+    Renderalldata(searchedPatients);
+  }
+  searchPatient.addEventListener("input", () => {
+    SearchInput();
+  });
+  //  fetch all records
+
+  async function FetchAlldata() {
     let response = await fetch("http://localhost:5000/RENDER");
-    let dataObject = await response.json();
+    let AllPatients = await response.json();
 
+    Renderalldata(AllPatients);
+  }
+
+  function Renderalldata(patientdata) {
+    DisplayData(patientdata);
+  }
+
+  function DisplayData(dataObject) {
     let datalist = document.getElementById("datlist");
 
     datalist.innerHTML = "";
 
     dataObject.forEach((item) => {
       let row = document.createElement("tr");
+
       row.innerHTML = `
       <td>${item.patientid}</td>
       <td>${item.Name}</td>
@@ -33,11 +61,12 @@ window.addEventListener("DOMContentLoaded", async () => {
       <td>${item.age}</td>
       <td>${item.gender}</td>
       <td>
-      <button class =" btn-solid theme-primary DATABTN Edit" >Edit</button>
-      <button class =" btn-solid theme-danger DATABTN  Delete">Delete</button>
-      <button class =" btn-solid theme-success DATABTN  View">View</button>
+        <button class="btn-solid theme-primary DATABTN Edit">Edit</button>
+        <button class="btn-solid theme-danger DATABTN Delete">Delete</button>
+        <button class="btn-solid theme-success DATABTN View">View</button>
       </td>
     `;
+
       datalist.appendChild(row);
 
       let editbtn = row.querySelector(".Edit");
@@ -50,14 +79,17 @@ window.addEventListener("DOMContentLoaded", async () => {
 
       async function getpatientbyid() {
         editIndex = item.patientid;
+
         let response = await fetch(
           `http://localhost:5000/PATIENT/${item.patientid}`,
           {
             method: "GET",
           },
         );
+
         let patientdata = await response.json();
         let selectPatient = patientdata[0];
+
         popup.style.display = "block";
 
         USERNAME.value = selectPatient.Name;
@@ -87,7 +119,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         if (response.ok) {
           showToast("Contact deleted successfully!");
-          await Renderalldata();
+          await FetchAlldata();
         }
       });
 
@@ -96,7 +128,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       });
     });
   }
-  await Renderalldata();
+  await FetchAlldata();
 
   // Toast
 
@@ -143,6 +175,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
+    let response;
     if (editIndex !== null) {
       response = await fetch(`http://localhost:5000/Update/${editIndex}`, {
         method: "PUT",
@@ -197,7 +230,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
       popup.style.display = "none";
 
-      await Renderalldata();
+      await FetchAlldata();
     }
   });
 
