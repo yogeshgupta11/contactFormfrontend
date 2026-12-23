@@ -1,5 +1,7 @@
 let editIndex = null;
 
+let selectPatientid = null;
+
 let OriginalName;
 let OriginalPhone;
 let OriginalEmail;
@@ -13,6 +15,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   let cancle = document.getElementById("CANCLEBTN");
   let canclepop = document.getElementById("Cancel");
   let searchPatient = document.getElementById("SEARCHINPUT");
+  let deletePopup = document.getElementById("exampleDialog");
+  let deleterecord = document.getElementById("delete");
+  let closeDeletePopup = document.getElementById("close");
   // searchfetch api
 
   async function SearchInput() {
@@ -105,22 +110,9 @@ window.addEventListener("DOMContentLoaded", async () => {
         OriginalGender = selectPatient.gender;
       }
 
-      deletebtn.addEventListener("click", async () => {
-        let response = await fetch(
-          `http://localhost:5000/Delete/${item.patientid}`,
-          {
-            method: "DELETE",
-          },
-        );
-
-        let result = await response.json();
-
-        console.log(result);
-
-        if (response.ok) {
-          showToast("Contact deleted successfully!");
-          await FetchAlldata();
-        }
+      deletebtn.addEventListener("click", () => {
+        selectPatientid = item.patientid;
+        deletePopup.showModal();
       });
 
       viewbtn.addEventListener("click", () => {
@@ -129,6 +121,31 @@ window.addEventListener("DOMContentLoaded", async () => {
     });
   }
   await FetchAlldata();
+
+  deleterecord.addEventListener("click", async () => {
+    let response = await fetch(
+      `http://localhost:5000/Delete/${selectPatientid}`,
+      {
+        method: "DELETE",
+      },
+    );
+
+    let result = await response.json();
+
+    console.log(result);
+
+    if (response.ok) {
+      deletePopup.close();
+      selectPatientid = null;
+      showToast("Contact deleted successfully!");
+      await FetchAlldata();
+    }
+  });
+
+  closeDeletePopup.addEventListener("click", () => {
+    deletePopup.close();
+    selectPatientid = null;
+  });
 
   // Toast
 
