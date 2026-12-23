@@ -18,6 +18,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   let deletePopup = document.getElementById("exampleDialog");
   let deleterecord = document.getElementById("delete");
   let closeDeletePopup = document.getElementById("close");
+  let closePopup = document.getElementById("closePopup");
   // searchfetch api
 
   async function SearchInput() {
@@ -145,6 +146,10 @@ window.addEventListener("DOMContentLoaded", async () => {
   closeDeletePopup.addEventListener("click", () => {
     deletePopup.close();
     selectPatientid = null;
+  });
+
+  closePopup.addEventListener("click", () => {
+    deletePopup.close();
   });
 
   // Toast
