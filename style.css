@@ -167,41 +167,50 @@ td {
 /* toast css  */
 
 .toast-container {
-  top: 100px !important;
-  right: 20px !important;
+  top: 90px !important;
+  right: 25px !important;
 }
 
 #TOAST {
-  width: 350px;
+  width: 370px;
   background-color: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e9edf2;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
 }
 
 #TOAST .d-flex {
   align-items: center;
+  padding: 5px;
 }
 
 #TOAST .toast-body {
   flex: 1;
-  padding: 15px;
+  padding: 17px 12px;
+  display: flex;
+  align-items: center;
   font-size: 14px;
-  color: #333;
+  color: #263244;
 }
 
 #TOAST .toast-body::before {
-  content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  background-color: green;
-  border-radius: 50%;
-  margin-right: 10px;
+  content: "✓";
+  width: 36px;
+  height: 36px;
+  background-color: #eaf8f0;
+  color: #168653;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14px;
+  font-size: 18px;
+  font-weight: bold;
 }
 
 #TOAST .btn-close {
   margin: 0 12px !important;
+  opacity: 0.5;
 }
 
 /* css for delete confrimation popup */
