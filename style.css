@@ -76,7 +76,7 @@ body {
 
 .TABLE {
   width: 100%;
-  margin-top: 20px;
+  margin-top: 15px;
   border-collapse: collapse;
   border: 1px solid #c8c9dc;
   background-color: #ffffff;
@@ -85,7 +85,7 @@ body {
 
 td {
   border: 1px solid #c8c9dc;
-  padding: 8px;
+  padding: 4px;
   text-align: left;
 }
 
@@ -293,4 +293,52 @@ td {
 
 .dialog-footer #close:hover {
   background-color: #302b63;
+}
+
+/* css for pagination  */
+
+.custom-pagination {
+  gap: 8px;
+  margin: 3px;
+}
+
+.BORDER {
+  border-radius: 9px;
+  border: 1px solid lightsteelblue;
+}
+
+.custom-pagination .page-link {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 9px 16px;
+  color: #343a40;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: #fff;
+}
+
+.custom-pagination .page-item.active .page-link {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: #fff;
+}
+
+.custom-pagination .page-link:hover {
+  background-color: #f1f5f9;
+  color: #0d6efd;
+}
+
+.custom-pagination .page-item.disabled .page-link {
+  background-color: #f8f9fa;
+  color: #adb5bd;
+}
+
+/* css for shorting btns */
+
+.Shorting {
+  border: none;
+  margin-left: 10px;
+}
+.Shorting:hover {
+  color: #0d6efd;
 }
