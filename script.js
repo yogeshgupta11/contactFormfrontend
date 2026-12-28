@@ -48,7 +48,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 
   Shortdata();
-  
+
   // searchfetch api
 
   async function SearchInput() {
@@ -60,7 +60,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
 
     let response = await fetch(
-      `http://localhost:5000/search?search=${encodeURIComponent(search)}`,
+      `http://localhost:5000/search?search=${encodeURIComponent(search)}`, //    encodeURIComponent  dont break the url structure, like red shoes, space  can break the url so encodeURIComponent make that red%20shoes and that work correct.
     );
     let searchedPatients = await response.json();
     Renderalldata(searchedPatients);
