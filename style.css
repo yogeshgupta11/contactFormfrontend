@@ -76,7 +76,7 @@ body {
 
 .TABLE {
   width: 100%;
-  margin-top: 15px;
+  margin-top: 8px;
   border-collapse: collapse;
   border: 1px solid #c8c9dc;
   background-color: #ffffff;
@@ -299,7 +299,7 @@ td {
 
 .custom-pagination {
   gap: 8px;
-  margin: 3px;
+  margin: 1px;
 }
 
 .BORDER {
