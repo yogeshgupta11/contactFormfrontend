@@ -97,12 +97,14 @@ window.addEventListener("DOMContentLoaded", async () => {
 
     pagination.innerHTML = "";
 
-    let totalPages = Math.ceil(totalRecords / pageSize);
+    let totalPages = Math.ceil(totalRecords / pageSize); // its like  Math.ceil(25/ 10); so now there will be 3 pages with 10 records on each page.
 
     if (totalPages === 0) return;
 
+    // += adds new HTML without removing the existing HTML.
+
     pagination.innerHTML += `
-        <li class="page-item ${currentpage === 1 ? "disabled" : ""}">
+        <li class="page-item ${currentpage === 1 ? "disabled" : ""}"> 
             <a class="page-link" href="#" id="Previous">Previous</a>
         </li>
     `;
@@ -111,7 +113,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       pagination.innerHTML += `
             <li class="page-item ${currentpage === i ? "active" : ""}">
                 <a class="page-link" href="#" id="${i}">${i}</a>
-            </li>
+            </li> 
         `;
     }
 
