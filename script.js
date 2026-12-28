@@ -19,6 +19,36 @@ window.addEventListener("DOMContentLoaded", async () => {
   let deleterecord = document.getElementById("delete");
   let closeDeletePopup = document.getElementById("close");
   let closePopup = document.getElementById("closePopup");
+
+  let sortColumn = "patientid";
+  let sortOrder = "ASC";
+
+  let currentpage = 1;
+  let pageSize = 10;
+  let totalRecords = 0;
+
+  //shorting api
+
+  function Shortdata() {
+    let sortButtons = document.querySelectorAll(".Shorting");
+
+    sortButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (sortColumn === button.id) {
+          sortOrder = sortOrder === "ASC" ? "DESC" : "ASC"; // This is called ternary operator,its structure is, condition ? value_if_true : value_if_false;
+        } else {
+          sortColumn = button.id;
+          sortOrder = "ASC";
+        }
+        currentpage = 1;
+
+        FetchAlldata();
+      });
+    });
+  }
+
+  Shortdata();
+  
   // searchfetch api
 
   async function SearchInput() {
@@ -38,18 +68,83 @@ window.addEventListener("DOMContentLoaded", async () => {
   searchPatient.addEventListener("input", () => {
     SearchInput();
   });
+
   //  fetch all records
 
   async function FetchAlldata() {
-    let response = await fetch("http://localhost:5000/RENDER");
-    let AllPatients = await response.json();
+    let response = await fetch(
+      `http://localhost:5000/RENDER?sortColumn=${sortColumn}&sortOrder=${sortOrder}&pageNumber=${currentpage}&pageSize=${pageSize}`,
+    );
 
-    Renderalldata(AllPatients);
+    let result = await response.json();
+
+    if (!response.ok) {
+      console.log(result.message);
+      return;
+    }
+
+    totalRecords = result.totalRecords;
+
+    Renderalldata(result.data);
+
+    CreatePagination();
+  }
+
+  // create pagination
+
+  function CreatePagination() {
+    let pagination = document.getElementById("pagination");
+
+    pagination.innerHTML = "";
+
+    let totalPages = Math.ceil(totalRecords / pageSize);
+
+    if (totalPages === 0) return;
+
+    pagination.innerHTML += `
+        <li class="page-item ${currentpage === 1 ? "disabled" : ""}">
+            <a class="page-link" href="#" id="Previous">Previous</a>
+        </li>
+    `;
+
+    for (let i = 1; i <= totalPages; i++) {
+      pagination.innerHTML += `
+            <li class="page-item ${currentpage === i ? "active" : ""}">
+                <a class="page-link" href="#" id="${i}">${i}</a>
+            </li>
+        `;
+    }
+
+    pagination.innerHTML += `
+        <li class="page-item ${currentpage === totalPages ? "disabled" : ""}">
+            <a class="page-link" href="#" id="Next">Next</a>
+        </li>
+    `;
+
+    pagination.querySelectorAll(".page-link").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        if (button.id === "Previous" && currentpage > 1) {
+          currentpage--;
+        } else if (button.id === "Next" && currentpage < totalPages) {
+          currentpage++;
+        } else if (/^\d+$/.test(button.id)) {
+          currentpage = Number(button.id);
+        } else {
+          return;
+        }
+
+        FetchAlldata();
+      });
+    });
   }
 
   function Renderalldata(patientdata) {
     DisplayData(patientdata);
   }
+
+  // render records
 
   function DisplayData(dataObject) {
     let datalist = document.getElementById("datlist");
